@@ -1,0 +1,1 @@
+// Shares weather state globally
