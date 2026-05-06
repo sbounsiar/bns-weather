@@ -43,9 +43,11 @@
   --weather-partly-cloudy: linear-gradient(135deg, #93c5fd 0%, #bfdbfe 100%);
 
   /* Glass Effect */
-  --glass-blur: blur(10px);
-  --glass-opacity: 0.8;
-  --glass-backdrop: rgba(255, 255, 255, 0.7);
+  --glass-blur: blur(18px);
+  --glass-opacity: 0.18;
+  --glass-backdrop: rgba(255, 255, 255, 0.18);
+  --glass-border: rgba(255, 255, 255, 0.28);
+  --glass-shadow: 0 20px 40px rgba(15, 23, 42, 0.08);
 
   /* Shadows */
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
@@ -166,7 +168,9 @@
   --color-error: #f87171;
   --color-info: #60a5fa;
 
-  --glass-backdrop: rgba(15, 23, 42, 0.7);
+  --glass-backdrop: rgba(15, 23, 42, 0.32);
+  --glass-border: rgba(148, 163, 184, 0.18);
+  --glass-shadow: 0 20px 40px rgba(0, 0, 0, 0.32);
   --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
   --shadow-md:
     0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
@@ -210,7 +214,9 @@
     --color-error: #f87171;
     --color-info: #60a5fa;
 
-    --glass-backdrop: rgba(15, 23, 42, 0.7);
+    --glass-backdrop: rgba(15, 23, 42, 0.32);
+    --glass-border: rgba(148, 163, 184, 0.18);
+    --glass-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
     --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
     --shadow-md:
       0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -1px rgba(0, 0, 0, 0.3);
@@ -350,21 +356,30 @@ code {
    =================================================== */
 
 .glass {
+  padding: var(--space-lg);
   background: var(--glass-backdrop);
-  backdrop-filter: var(--glass-blur);
-  -webkit-backdrop-filter: var(--glass-blur);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: var(--glass-blur) saturate(180%);
+  -webkit-backdrop-filter: var(--glass-blur) saturate(180%);
+  border: 1px solid var(--glass-border);
   border-radius: var(--radius-xl);
+  box-shadow: var(--glass-shadow);
+  overflow: hidden;
   transition: all var(--transition-base);
 }
 
 .glass:hover {
-  background: rgba(255, 255, 255, 0.8);
-  box-shadow: var(--shadow-lg);
+  background: rgba(255, 255, 255, 0.22);
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.14);
+  transform: translateY(-1px);
+}
+
+[data-theme="dark"] .glass {
+  border: 1px solid var(--glass-border);
 }
 
 [data-theme="dark"] .glass:hover {
-  background: rgba(30, 41, 59, 0.8);
+  background: rgba(30, 41, 59, 0.38);
+  box-shadow: 0 24px 48px rgba(15, 23, 42, 0.4);
 }
 
 /* ===================================================

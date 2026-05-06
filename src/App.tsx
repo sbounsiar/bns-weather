@@ -5,11 +5,13 @@ import NotFound from "./pages/NotFound";
 
 const App = () => {
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/elements" element={<Elements />} />
-      <Route path="*" element={<NotFound />} />
-    </Routes>
+    <div className="min-h-screen!">
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/elements" element={<Elements />} />
+        <Route path="*" element={<NotFound />} />
+      </Routes>
+    </div>
   );
 };
 
