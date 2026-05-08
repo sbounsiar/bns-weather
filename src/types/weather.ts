@@ -1,18 +1,32 @@
 // WeatherData, ForecastDay
 
-interface WeatherData {
-  city: string;
-  country: string;
-  temperature: number;
-  feelsLike: number;
-  condition: string;
-  icon: string;
-  humidity: number;
-  windSpeed: number;
-  uvIndex: number;
+export interface WeatherData {
+  name: string;
+
+  sys: {
+    country: string;
+  };
+
+  main: {
+    temp: number;
+    feels_like: number;
+    humidity: number;
+  };
+
+  weather: {
+    main: string;
+    description: string;
+    icon: string;
+  }[];
+
+  wind: {
+    speed: number;
+  };
+
+  uvIndex?: number;
 }
 
-interface ForecastDay {
+export interface ForecastDay {
   date: string;
   high: number;
   low: number;
