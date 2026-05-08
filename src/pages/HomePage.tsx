@@ -1,43 +1,33 @@
 // Composes all components for the home page
-
-import { useState } from "react";
-import type { WeatherData } from "../types/weather";
+import useWeather from "../hooks/useWeather";
 
 const HomePage = () => {
-  const [city, setCity] = useState<string>("");
-  const [weather, setWeather] = useState<WeatherData | null>(null);
-  const [error, setError] = useState<string>("");
-  const [loading, setLoading] = useState<boolean>(false);
+  // ===TODO:===
+  // <SearchBar />
+  // {loading && <Loader />}
+  // {error && <ErrorMessage />}
+  // {weather && <WeatherCard />}
 
-  const apiKey = import.meta.env.VITE_WEATHER_API_KEY;
-  const apiUrl = import.meta.env.VITE_API_URL;
+  const {
+    weather,
+    setWeather,
+    city,
+    setCity,
+    error,
+    setError,
+    loading,
+    setLoading,
+    fetchWeather,
+  } = useWeather();
 
-  const fetchWeather = async (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSearch = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (!city) return;
-
-    setLoading(true);
-    try {
-      const response = await fetch(
-        `${apiUrl}?q=${city}&units=metric&appid=${apiKey}`,
-      );
-      if (!response.ok) throw new Error("City not found");
-
-      const data = await response.json();
-      console.log(data);
-      setWeather(data);
-      setError("");
-    } catch (err) {
-      if (err instanceof Error) setError(err.message);
-      setWeather(null);
-    } finally {
-      setLoading(false);
-    }
+    await fetchWeather(city);
   };
 
   return (
     <div style={{ padding: "20px" }}>
-      <form onSubmit={fetchWeather}>
+      <form onSubmit={handleSearch}>
         <input
           type="text"
           placeholder="Enter city..."
