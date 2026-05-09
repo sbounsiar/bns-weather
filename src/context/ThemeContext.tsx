@@ -16,9 +16,9 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   useEffect(() => {
     const root = window.document.documentElement;
     if (darkMode) {
-      root.classList.add("dark");
+      root.setAttribute("data-theme", "dark");
     } else {
-      root.classList.remove("dark");
+      root.removeAttribute("data-theme");
     }
   }, [darkMode]);
 
