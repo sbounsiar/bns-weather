@@ -1,8 +1,11 @@
 import { createContext, useEffect } from "react";
 import useLocalStorage from "../hooks/useLocalStorage";
 
+type Theme = "light" | "dark";
+
 type ThemeContextType = {
-  darkMode: boolean;
+  theme: Theme;
+  setTheme: (theme: Theme) => void;
   toggleTheme: () => void;
 };
 
@@ -10,25 +13,28 @@ type ThemeContextType = {
 const ThemeContext = createContext<ThemeContextType | null>(null);
 
 export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
-  const [darkMode, setDarkMode] = useLocalStorage<boolean>("darkMode", false);
+  const getSystemTheme = (): Theme =>
+    window.matchMedia("(prefers-color-scheme: dark)").matches
+      ? "dark"
+      : "light";
+  const [theme, setTheme] = useLocalStorage<Theme>(
+    "theme",
+    getSystemTheme() || "light",
+  );
 
   // Sync state to the DOM
   useEffect(() => {
     const root = window.document.documentElement;
-    if (darkMode) {
-      root.setAttribute("data-theme", "dark");
-    } else {
-      root.removeAttribute("data-theme");
-    }
-  }, [darkMode]);
+    root.setAttribute("data-theme", theme);
+  }, [theme]);
 
   // Toggle between dark and light mode
   const toggleTheme = () => {
-    setDarkMode((prev) => !prev);
+    setTheme((prev) => (prev === "light" ? "dark" : "light"));
   };
 
   return (
-    <ThemeContext.Provider value={{ darkMode, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, setTheme, toggleTheme }}>
       {children}
     </ThemeContext.Provider>
   );

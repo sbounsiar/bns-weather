@@ -2,6 +2,10 @@
 import { useState } from "react";
 import SearchBar from "../components/SearchBar";
 import useWeather from "../hooks/useWeather";
+import LoadingSpinner from "../components/LoadingSpinner";
+import ErrorMessage from "../components/ErrorMessage";
+import Header from "../components/Header";
+import { useTheme } from "../hooks/useTheme";
 
 const HomePage = () => {
   // ===TODO:===
@@ -10,7 +14,7 @@ const HomePage = () => {
   // {error && <ErrorMessage message={error} />}
   // {weather && <WeatherCard />}
 
-  const [theme, setTheme] = useState<"light" | "dark">("light");
+  const { theme } = useTheme();
   const {
     weather,
     setWeather,
@@ -23,31 +27,20 @@ const HomePage = () => {
     fetchWeather,
   } = useWeather();
 
-  const toggleTheme = () => {
-    setTheme(theme === "light" ? "dark" : "light");
-  };
-
   return (
     <>
       <div data-theme={theme} className="elements-page min-h-screen! p-8!">
         {/* Header with Theme Toggle */}
-        <div className="mb-12! relative">
-          <button
-            onClick={toggleTheme}
-            className="btn btn-primary absolute right-0 top-0"
-          >
-            {theme === "light" ? "🌙" : "☀️"}
-          </button>
-          <h1 className="text-2xl! font-bold!">
-            Weather{" "}
-            <span className="text-xs font-normal text-slate-400">BNS</span>
-          </h1>
-        </div>
+        <Header />
 
         {/* Search Bar */}
         <SearchBar />
 
-        {error && <p style={{ color: "red" }}>{error}</p>}
+        {/* Loading Spinner */}
+        {loading && <LoadingSpinner />}
+
+        {/* Error Message */}
+        {error && <ErrorMessage />}
 
         {weather && (
           <div className="bg-yellow-50">
