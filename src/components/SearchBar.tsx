@@ -1,9 +1,9 @@
 // City search input
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import useWeather from "../hooks/useWeather";
 
 const SearchBar = () => {
-  const { fetchWeather, setCity, loading } = useWeather();
+  const { fetchWeather, city, setCity, weather, loading } = useWeather();
   const [query, setQuery] = useState("");
 
   const handleSearch = (e: FormEvent) => {
@@ -12,6 +12,20 @@ const SearchBar = () => {
     fetchWeather(query.trim());
     setCity(query.trim());
   };
+
+  // Fetch weather for the default city once on component mount
+  useEffect(() => {
+    if (!weather && !loading) {
+      fetchWeather(city);
+    }
+  }, []);
+
+  // Clear Input after successful weather updates
+  useEffect(() => {
+    if (weather) {
+      setQuery("");
+    }
+  }, [weather]);
 
   return (
     <form onSubmit={handleSearch}>

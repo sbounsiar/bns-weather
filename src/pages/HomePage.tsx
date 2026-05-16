@@ -6,6 +6,7 @@ import LoadingSpinner from "../components/LoadingSpinner";
 import ErrorMessage from "../components/ErrorMessage";
 import Header from "../components/Header";
 import { useTheme } from "../hooks/useTheme";
+import WeatherCard from "../components/WeatherCard";
 
 const HomePage = () => {
   // ===TODO:===
@@ -42,19 +43,7 @@ const HomePage = () => {
         {/* Error Message */}
         {error && <ErrorMessage />}
 
-        {weather && (
-          <div className="bg-yellow-50">
-            <h3>
-              {weather.name}, {weather.sys.country}
-            </h3>
-            <p>Temp: {weather.main.temp}°C</p>
-            <p>Weather: {weather.weather[0].description}</p>
-            <img
-              src={`https://openweathermap.org/img/w/${weather.weather[0].icon}.png`}
-              alt="weather icon"
-            />
-          </div>
-        )}
+        {weather && <WeatherCard />}
       </div>
     </>
   );
