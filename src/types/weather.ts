@@ -13,6 +13,7 @@ export interface WeatherData {
     temp: number;
     feels_like: number;
     humidity: number;
+    pressure: number;
   };
 
   weather: {
@@ -26,6 +27,8 @@ export interface WeatherData {
   };
 
   uvIndex?: number;
+  visibility: number;
+  dt: number;
 }
 
 export interface ForecastDay {

@@ -11,6 +11,7 @@ import { getWeatherBackgroundColor } from "../utils/getWeatherBackground";
 const HomePage = () => {
   const { weather, error, loading } = useWeather();
   const { theme } = useTheme();
+  // Determine background color based on weather condition
   const backgroundColor = weather
     ? getWeatherBackgroundColor(weather.weather[0].main)
     : "var(--weather-bg-default)";

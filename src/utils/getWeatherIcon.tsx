@@ -1,40 +1,78 @@
-import React from "react";
+import type { LucideIcon } from "lucide-react";
+import {
+  Sun,
+  Cloud,
+  CloudRain,
+  CloudDrizzle,
+  CloudLightning,
+  Snowflake,
+  CloudFog,
+  CloudMoon,
+  Moon,
+  CloudMoonRain,
+} from "lucide-react";
 
-const getWeatherIcon = () => {
-  //   Clear         → Sun
-  // Clouds        → Cloud
-  // Rain          → CloudRain
-  // Drizzle       → CloudDrizzle
-  // Thunderstorm  → CloudLightning
-  // Snow          → CloudSnow
-  // Mist/Fog      → CloudFog
-  // Extra ================
-  //   Droplets → Humidity
-  // Wind → Wind speed
-  // Gauge → Pressure
-  // Eye → Visibility
-  // Thermometer → Feels like temperature
-  // Sunrise / Sunset → Day cycle
-  // Colors ================
-  //   ☀️ Sun → yellow / amber
-  // ☁️ Clouds → gray / slate
-  // 🌧️ Rain → blue
-  // ⛈️ Thunderstorm → purple / indigo
-  // ❄️ Snow → cyan / light blue
-  // 🌫️ Fog → muted gray
-  // 🌙 Night → indigo
-  //   | Condition    | Icon             | Tailwind Color    |
-  // | ------------ | ---------------- | ----------------- |
-  // | Clear        | `Sun`            | `text-amber-400`  |
-  // | Clouds       | `Cloud`          | `text-slate-400`  |
-  // | Rain         | `CloudRain`      | `text-blue-400`   |
-  // | Drizzle      | `CloudDrizzle`   | `text-sky-400`    |
-  // | Thunderstorm | `CloudLightning` | `text-violet-400` |
-  // | Snow         | `CloudSnow`      | `text-cyan-300`   |
-  // | Mist/Fog     | `CloudFog`       | `text-gray-400`   |
-  // | Night        | `Moon`           | `text-indigo-300` |
+type WeatherIconData = {
+  Icon: LucideIcon;
+  colorClass: string;
+};
 
-  return <div>getWeatherIcon</div>;
+const getWeatherIcon = (
+  condition: string,
+  isNight: boolean,
+): WeatherIconData => {
+  switch (condition) {
+    case "Clear":
+      return {
+        Icon: isNight ? Moon : Sun,
+        colorClass: isNight ? "text-indigo-400" : "text-amber-500",
+      };
+
+    case "Clouds":
+      return {
+        Icon: isNight ? CloudMoon : Cloud,
+        colorClass: "text-slate-500",
+      };
+
+    case "Rain":
+      return {
+        Icon: isNight ? CloudMoonRain : CloudRain,
+        colorClass: "text-blue-500",
+      };
+
+    case "Drizzle":
+      return {
+        Icon: CloudDrizzle,
+        colorClass: "text-sky-500",
+      };
+
+    case "Thunderstorm":
+      return {
+        Icon: CloudLightning,
+        colorClass: "text-violet-500",
+      };
+
+    case "Snow":
+      return {
+        Icon: Snowflake,
+        colorClass: "text-cyan-500",
+      };
+
+    case "Mist":
+    case "Fog":
+    case "Haze":
+    case "Smoke":
+      return {
+        Icon: CloudFog,
+        colorClass: "text-gray-500",
+      };
+
+    default:
+      return {
+        Icon: Sun,
+        colorClass: "text-slate-500",
+      };
+  }
 };
 
 export default getWeatherIcon;
