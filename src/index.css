@@ -39,8 +39,18 @@
   --weather-sunny: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
   --weather-cloudy: linear-gradient(135deg, #d1d5db 0%, #9ca3af 100%);
   --weather-rainy: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
-  --weather-storm: linear-gradient(135deg, #1f2937 0%, #111827 100%);
-  --weather-partly-cloudy: linear-gradient(135deg, #93c5fd 0%, #bfdbfe 100%);
+  --weather-bg-stormy: linear-gradient(135deg, #5b21b6 0%, #3b0766 100%);
+  --weather-bg-snowy: linear-gradient(135deg, #bae6fd 0%, #0ea5e9 100%);
+  --weather-bg-foggy: linear-gradient(135deg, #d1d5db 0%, #6b7280 100%);
+
+  /* Weather theme base colors */
+  --weather-bg-clear: #fef3c7;
+  --weather-bg-clouds: #e2e8f0;
+  --weather-bg-rain: #bfdbfe;
+  --weather-bg-thunderstorm: #c4b5fd;
+  --weather-bg-snow: #e0f2fe;
+  --weather-bg-fog: #d1d5db;
+  --weather-bg-default: #f8fafc;
 
   /* Glass Effect */
   --glass-blur: blur(18px);
@@ -168,6 +178,14 @@
   --color-warning: #fbbf24;
   --color-error: #f87171;
   --color-info: #60a5fa;
+
+  --weather-bg-clear: #0b132a;
+  --weather-bg-clouds: #334155;
+  --weather-bg-rain: #14275c;
+  --weather-bg-thunderstorm: #2e1b50;
+  --weather-bg-snow: #111827;
+  --weather-bg-fog: #374151;
+  --weather-bg-default: #0f172a;
 
   --glass-backdrop: rgba(15, 23, 42, 0.32);
   --glass-border: rgba(148, 163, 184, 0.18);
@@ -627,14 +645,24 @@ code {
   color: white;
 }
 
-.weather-bg-storm {
-  background: var(--weather-storm);
+.weather-bg-stormy {
+  background: var(--weather-stormy);
   color: white;
 }
 
-.weather-bg-partly-cloudy {
-  background: var(--weather-partly-cloudy);
+.weather-bg-snowy {
+  background: var(--weather-snowy);
   color: #1f2937;
+}
+
+.weather-bg-foggy {
+  background: var(--weather-foggy);
+  color: #1f2937;
+}
+
+.weather-bg-default {
+  background-color: var(--color-bg-base);
+  color: var(--color-text-primary);
 }
 
 /* ===================================================
