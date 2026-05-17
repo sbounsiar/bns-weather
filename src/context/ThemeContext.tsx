@@ -28,6 +28,9 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
     root.setAttribute("data-theme", theme);
   }, [theme]);
 
+  // ===TODO:===
+  // Add auto theme switch mode based on day/night cycle of the searched city.
+
   // Toggle between dark and light mode
   const toggleTheme = () => {
     setTheme((prev) => (prev === "light" ? "dark" : "light"));

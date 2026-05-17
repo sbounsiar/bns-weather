@@ -38,7 +38,7 @@ const SearchBar = () => {
           onChange={(e) => setQuery(e.target.value)}
           disabled={loading}
         />
-        <button type="submit" className="btn btn-primary" disabled={loading}>
+        <button type="submit" className="btn btn-glass" disabled={loading}>
           Search
         </button>
       </div>

@@ -8,7 +8,7 @@ const Header = () => {
     <div className="mb-12! relative">
       <button
         onClick={toggleTheme}
-        className="btn btn-primary absolute right-0 top-0"
+        className="btn btn-glass absolute right-0 top-0"
       >
         {theme === "dark" ? "☀️" : "🌙"}
       </button>
