@@ -7,6 +7,7 @@ import Header from "../components/Header";
 import { useTheme } from "../hooks/useTheme";
 import WeatherCard from "../components/WeatherCard";
 import { getWeatherBackgroundColor } from "../utils/getWeatherBackground";
+import WeatherDetail from "../components/WeatherDetail";
 
 const HomePage = () => {
   const { weather, error, loading } = useWeather();
@@ -40,6 +41,8 @@ const HomePage = () => {
         {error && <ErrorMessage />}
 
         {weather && <WeatherCard />}
+
+        {weather && <WeatherDetail />}
       </div>
     </>
   );

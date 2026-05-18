@@ -5,7 +5,7 @@ const Header = () => {
   const { theme, toggleTheme } = useTheme();
 
   return (
-    <div className="mb-12! relative">
+    <div className="mb-10! relative">
       <button
         onClick={toggleTheme}
         className="btn btn-glass absolute right-0 top-0"
