@@ -43,6 +43,8 @@ const HomePage = () => {
         {weather && <WeatherCard />}
 
         {weather && <WeatherDetail />}
+
+        {/* {forecast.length > 0 && <ForecastList />} */}
       </div>
     </>
   );

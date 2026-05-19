@@ -1,12 +1,16 @@
 // Shares weather state globally
 import React, { createContext, useState } from "react";
-import type { WeatherData } from "../types/weather";
+import type { WeatherData, ForecastData, ForecastItem } from "../types/weather";
 import useLocalStorage from "../hooks/useLocalStorage";
 
 // Define the type of our context
 interface WeatherContextType {
+  // For current weather data
   weather: WeatherData | null;
   setWeather: React.Dispatch<React.SetStateAction<WeatherData | null>>;
+  // For forecast data
+  forecast: ForecastItem[];
+  setForecast: React.Dispatch<React.SetStateAction<ForecastItem[]>>;
   city: string;
   setCity: React.Dispatch<React.SetStateAction<string>>;
   error: string | null;
@@ -14,6 +18,7 @@ interface WeatherContextType {
   loading: boolean;
   setLoading: React.Dispatch<React.SetStateAction<boolean>>;
   fetchWeather: (city: string) => Promise<void>;
+  fetchForecast: (city: string) => Promise<void>;
 }
 // ===TODO:===
 // add functions to context for better encapsulation
@@ -31,14 +36,17 @@ export const WeatherProvider = ({
   children: React.ReactNode;
 }) => {
   const [weather, setWeather] = useState<WeatherData | null>(null);
+  const [forecast, setForecast] = useState<ForecastItem[]>([]);
   const [city, setCity] = useLocalStorage<string>("city", "");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
 
   // Fetch weather data from API
   const apiKey = import.meta.env.VITE_WEATHER_API_KEY;
-  const apiUrl = import.meta.env.VITE_API_URL;
+  const apiUrl = import.meta.env.VITE_WEATHER_API_URL;
+  const forecastApiUrl = import.meta.env.VITE_FORECAST_API_URL;
 
+  // Fetch current weather data
   const fetchWeather = async (city: string) => {
     if (!city.trim()) return;
     setError("");
@@ -51,12 +59,27 @@ export const WeatherProvider = ({
       if (!response.ok) throw new Error("City not found");
       const data: WeatherData = await response.json();
       setWeather(data);
+      setCity(data.name); // Save successful search to localStorage
+      await fetchForecast(city);
     } catch (err) {
       if (err instanceof Error) setError(err.message);
       setWeather(null);
+      setForecast([]);
     } finally {
       setLoading(false);
     }
+  };
+
+  // Fetch 5-day forecast data
+  const fetchForecast = async (city: string) => {
+    const response = await fetch(
+      `${forecastApiUrl}?q=${encodeURIComponent(city)}&units=metric&appid=${apiKey}`,
+    );
+    if (!response.ok) throw new Error("Forecast not available");
+    const data: ForecastData = await response.json();
+    // Keep one entry every 24 hours (8 intervals × 3 hours)
+    const dailyForecast = data.list.filter((_, index) => index % 8 === 0);
+    setForecast(dailyForecast);
   };
 
   // Pass the state and setters into provider
@@ -65,6 +88,8 @@ export const WeatherProvider = ({
       value={{
         weather,
         setWeather,
+        forecast,
+        setForecast,
         city,
         setCity,
         error,
@@ -72,6 +97,7 @@ export const WeatherProvider = ({
         loading,
         setLoading,
         fetchWeather,
+        fetchForecast,
       }}
     >
       {children}
