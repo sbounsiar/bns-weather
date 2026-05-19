@@ -8,9 +8,10 @@ import { useTheme } from "../hooks/useTheme";
 import WeatherCard from "../components/WeatherCard";
 import { getWeatherBackgroundColor } from "../utils/getWeatherBackground";
 import WeatherDetail from "../components/WeatherDetail";
+import ForecastList from "../components/ForecastList";
 
 const HomePage = () => {
-  const { weather, error, loading } = useWeather();
+  const { weather, forecast, error, loading } = useWeather();
   const { theme } = useTheme();
   // Determine background color based on weather condition
   const backgroundColor = weather
@@ -44,7 +45,7 @@ const HomePage = () => {
 
         {weather && <WeatherDetail />}
 
-        {/* {forecast.length > 0 && <ForecastList />} */}
+        {forecast.length > 0 && <ForecastList />}
       </div>
     </>
   );
