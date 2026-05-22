@@ -10,11 +10,12 @@ const WeatherDetail = () => {
   const humidityColor =
     weather.main.humidity >= 80
       ? "text-blue-600 dark:text-blue-300"
-      : "text-slate-500 dark:text-slate-300";
+      : "text-cyan-500 dark:text-cyan-400";
+
   const windColor =
     weather.wind.speed >= 10
       ? "text-sky-600 dark:text-sky-300"
-      : "text-slate-500 dark:text-slate-300";
+      : "text-teal-500 dark:text-teal-400";
 
   return (
     <div className="grid grid-cols-2! lg:grid-cols-4! gap-2!">
