@@ -36,15 +36,15 @@ const WeatherCard = () => {
         {weather.name}, {weather.sys.country}
       </h3>
       {/* Date */}
-      <p className="opacity-90! mb-2!">{formatFullDate(weather.dt)}</p>
+      <p className="opacity-90!">{formatFullDate(weather.dt)}</p>
       {/* Weather Icon */}
-      <Icon className={`h-26 w-26 ${colorClass} drop-shadow-md`} />
+      <Icon className={`h-26 w-26 ${colorClass} drop-shadow-md! mt-3! mb-3!`} />
       {/* Temperature */}
-      <div className="text-3xl! font-bold! mt-2! mb-2!">
+      <div className="text-3xl! font-bold!">
         {Math.round(weather.main.temp)}°C
       </div>
       {/* Weather Condition */}
-      <p className="capitalize">{weather.weather[0].description}</p>
+      <p className="capitalize! text-xl!">{weather.weather[0].description}</p>
       {/* Feels like */}
       <div className="flex items-center gap-2">
         <Thermometer className={`h-5 w-5 ${temperatureColor}`} />

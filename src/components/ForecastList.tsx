@@ -8,6 +8,9 @@ const ForecastList = () => {
 
   if (forecast.length === 0) return null;
 
+  // ===TODO:===
+  // enhance temperature average
+
   return (
     <div className="glass mt-6! mb-6! grid grid-cols-5! gap-0!">
       {forecast.map((item) => {
