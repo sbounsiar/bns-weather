@@ -1,16 +1,18 @@
 // Title and theme switcher
-import { useTheme } from "../hooks/useTheme";
+import { Settings } from "lucide-react";
 
-const Header = () => {
-  const { theme, toggleTheme } = useTheme();
+interface HeaderProps {
+  setIsModalOpen: React.Dispatch<React.SetStateAction<boolean>>;
+}
 
+const Header = ({ setIsModalOpen }: HeaderProps) => {
   return (
     <div className="mb-10! relative">
       <button
-        onClick={toggleTheme}
-        className="btn btn-glass absolute right-0 top-0"
+        className="btn btn-glass btn-option absolute right-0 top-0"
+        onClick={() => setIsModalOpen(true)}
       >
-        {theme === "dark" ? "☀️" : "🌙"}
+        <Settings size={20} />
       </button>
       <h1 className="text-2xl! font-bold!">
         Weather <span className="text-xs font-normal text-slate-400">BNS</span>

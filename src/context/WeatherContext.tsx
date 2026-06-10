@@ -3,6 +3,9 @@ import React, { createContext, useState } from "react";
 import type { WeatherData, ForecastData, ForecastItem } from "../types/weather";
 import useLocalStorage from "../hooks/useLocalStorage";
 
+// Define the temperature unit type
+type TemperatureUnit = "metric" | "imperial";
+
 // Define the type of our context
 interface WeatherContextType {
   // For current weather data
@@ -13,18 +16,14 @@ interface WeatherContextType {
   setForecast: React.Dispatch<React.SetStateAction<ForecastItem[]>>;
   city: string;
   setCity: React.Dispatch<React.SetStateAction<string>>;
+  unit: TemperatureUnit;
+  setUnit: React.Dispatch<React.SetStateAction<TemperatureUnit>>;
   error: string | null;
   setError: React.Dispatch<React.SetStateAction<string | null>>;
   loading: boolean;
   setLoading: React.Dispatch<React.SetStateAction<boolean>>;
-  fetchWeather: (city: string) => Promise<void>;
-  fetchForecast: (city: string) => Promise<void>;
+  fetchWeather: (city: string, selectedUnit?: TemperatureUnit) => Promise<void>;
 }
-// ===TODO:===
-// add functions to context for better encapsulation
-// fetchWeather()
-// clearWeather()
-// saveCity()
 
 // Create the context with default values
 const WeatherContext = createContext<WeatherContextType | null>(null);
@@ -38,6 +37,7 @@ export const WeatherProvider = ({
   const [weather, setWeather] = useState<WeatherData | null>(null);
   const [forecast, setForecast] = useState<ForecastItem[]>([]);
   const [city, setCity] = useLocalStorage<string>("city", "");
+  const [unit, setUnit] = useLocalStorage<TemperatureUnit>("unit", "metric");
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState<boolean>(false);
 
@@ -47,20 +47,20 @@ export const WeatherProvider = ({
   const forecastApiUrl = import.meta.env.VITE_FORECAST_API_URL;
 
   // Fetch current weather data
-  const fetchWeather = async (city: string) => {
+  const fetchWeather = async (city: string, selectedUnit?: TemperatureUnit) => {
     if (!city.trim()) return;
     setError("");
     setLoading(true);
 
     try {
       const response = await fetch(
-        `${apiUrl}?q=${encodeURIComponent(city)}&units=metric&appid=${apiKey}`,
+        `${apiUrl}?q=${encodeURIComponent(city)}&units=${selectedUnit || unit}&appid=${apiKey}`,
       );
       if (!response.ok) throw new Error("City not found");
       const data: WeatherData = await response.json();
       setWeather(data);
       setCity(data.name); // Save successful search to localStorage
-      await fetchForecast(city);
+      await fetchForecast(city, selectedUnit);
     } catch (err) {
       if (err instanceof Error) setError(err.message);
       setWeather(null);
@@ -71,9 +71,12 @@ export const WeatherProvider = ({
   };
 
   // Fetch 5-day forecast data
-  const fetchForecast = async (city: string) => {
+  const fetchForecast = async (
+    city: string,
+    selectedUnit?: TemperatureUnit,
+  ) => {
     const response = await fetch(
-      `${forecastApiUrl}?q=${encodeURIComponent(city)}&units=metric&appid=${apiKey}`,
+      `${forecastApiUrl}?q=${encodeURIComponent(city)}&units=${selectedUnit || unit}&appid=${apiKey}`,
     );
     if (!response.ok) throw new Error("Forecast not available");
     const data: ForecastData = await response.json();
@@ -92,12 +95,13 @@ export const WeatherProvider = ({
         setForecast,
         city,
         setCity,
+        unit,
+        setUnit,
         error,
         setError,
         loading,
         setLoading,
         fetchWeather,
-        fetchForecast,
       }}
     >
       {children}

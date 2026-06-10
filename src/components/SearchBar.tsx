@@ -1,5 +1,5 @@
 // City search input
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useState, type FormEvent } from "react";
 import useWeather from "../hooks/useWeather";
 import type { CitySuggestion } from "../types/geocoding";
 
@@ -9,29 +9,36 @@ const SearchBar = () => {
   const [suggestions, setSuggestions] = useState<CitySuggestion[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
 
-  // Fetch city suggestions based on user input
+  // Geocoding API details
   const geoApiUrl = import.meta.env.VITE_GEO_API_URL;
   const apiKey = import.meta.env.VITE_WEATHER_API_KEY;
 
   // Fetch city suggestions from geocoding API
-  const fetchSuggestions = async (value: string) => {
-    if (value.trim().length < 2) {
-      setSuggestions([]);
-      setShowSuggestions(false);
-      return;
-    }
-    try {
-      const response = await fetch(
-        `${geoApiUrl}?q=${encodeURIComponent(value)}&limit=5&appid=${apiKey}`,
-      );
-      const data = await response.json();
-      // Set the fetched suggestions and show the suggestions container
-      setSuggestions(data);
-      setShowSuggestions(true);
-    } catch (error) {
-      console.error(error);
-    }
-  };
+  const fetchSuggestions = useCallback(
+    async (value: string) => {
+      if (value.trim().length < 2) {
+        setSuggestions([]);
+        return;
+      }
+      // Fetch city suggestions from geocoding API
+      try {
+        const response = await fetch(
+          `${geoApiUrl}?q=${encodeURIComponent(value)}&limit=5&appid=${apiKey}`,
+        );
+        // Check if response is OK
+        if (!response.ok) {
+          throw new Error("Failed to fetch suggestions");
+        }
+        const data = await response.json();
+        // Update suggestions and show dropdown
+        setSuggestions(data);
+        setShowSuggestions(true);
+      } catch (error) {
+        console.error(error);
+      }
+    },
+    [geoApiUrl, apiKey],
+  );
 
   const handleSearch = (e: FormEvent) => {
     e.preventDefault();
@@ -64,13 +71,13 @@ const SearchBar = () => {
   // Debounce city suggestions to avoid excessive API calls
   useEffect(() => {
     if (!query.trim()) return;
-
+    // Set a timer to fetch suggestions after user stops typing for 300ms
     const timer = setTimeout(() => {
       fetchSuggestions(query);
     }, 300);
-
+    // Clear the timer if the query changes before 300ms
     return () => clearTimeout(timer);
-  }, [query]);
+  }, [query, fetchSuggestions]);
 
   return (
     <form onSubmit={handleSearch}>
@@ -89,7 +96,6 @@ const SearchBar = () => {
               if (!value.trim()) {
                 setSuggestions([]);
                 setShowSuggestions(false);
-                console.log(suggestions);
               }
             }}
             disabled={loading}
@@ -100,9 +106,10 @@ const SearchBar = () => {
                 <button
                   key={`${city.name}-${city.lat}-${city.lon}`}
                   type="button"
-                  className="w-full text-left p-3 hover:bg-white/10 transition"
+                  className="w-full text-left p-3 hover:bg-white/20 transition"
                   onClick={() => {
                     setQuery(city.name);
+                    setCity(city.name);
                     fetchWeather(city.name);
                     setSuggestions([]);
                     setShowSuggestions(false);

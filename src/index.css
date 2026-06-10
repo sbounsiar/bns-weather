@@ -556,6 +556,12 @@ code {
   transform: translateY(0);
 }
 
+.btn-option {
+  height: 3rem;
+  width: 3rem;
+  padding: 0;
+}
+
 [data-theme="dark"] .btn-glass {
   background-color: rgba(30, 41, 59, 0.72);
   color: var(--color-text-primary);

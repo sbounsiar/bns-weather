@@ -5,7 +5,7 @@ import getWeatherIcon from "../utils/getWeatherIcon";
 import { Thermometer } from "lucide-react";
 
 const WeatherCard = () => {
-  const { weather } = useWeather();
+  const { weather, unit } = useWeather();
   // Get weather icon depending on condition
   if (!weather) return null;
   const isNight =
@@ -41,7 +41,7 @@ const WeatherCard = () => {
       <Icon className={`h-26 w-26 ${colorClass} drop-shadow-md! mt-3! mb-3!`} />
       {/* Temperature */}
       <div className="text-3xl! font-bold!">
-        {Math.round(weather.main.temp)}°C
+        {Math.round(weather.main.temp)}°{unit === "metric" ? "C" : "F"}
       </div>
       {/* Weather Condition */}
       <p className="capitalize! text-xl!">{weather.weather[0].description}</p>
@@ -49,7 +49,8 @@ const WeatherCard = () => {
       <div className="flex items-center gap-2">
         <Thermometer className={`h-5 w-5 ${temperatureColor}`} />
         <p className="opacity-90!">
-          Feels like {Math.round(weather.main.feels_like)}°C
+          Feels like {Math.round(weather.main.feels_like)}°
+          {unit === "metric" ? "C" : "F"}
         </p>
       </div>
     </div>

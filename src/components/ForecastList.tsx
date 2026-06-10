@@ -4,7 +4,7 @@ import { formatDay } from "../utils/formatDate";
 import getWeatherIcon from "../utils/getWeatherIcon";
 
 const ForecastList = () => {
-  const { forecast } = useWeather();
+  const { forecast, unit } = useWeather();
 
   if (forecast.length === 0) return null;
 
@@ -27,7 +27,9 @@ const ForecastList = () => {
             <Icon
               className={`h-6 w-6 sm:h-10 sm:w-10 mt-2! mb-2! ${colorClass} drop-shadow-md`}
             />
-            <div className="stat-label">{Math.round(item.main.temp)}°C</div>
+            <div className="stat-label">
+              {Math.round(item.main.temp)}°{unit === "metric" ? "C" : "F"}
+            </div>
           </div>
         );
       })}

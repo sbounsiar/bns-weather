@@ -9,10 +9,13 @@ import WeatherCard from "../components/WeatherCard";
 import { getWeatherBackgroundColor } from "../utils/getWeatherBackground";
 import WeatherDetail from "../components/WeatherDetail";
 import ForecastList from "../components/ForecastList";
+import { useState } from "react";
+import SettingsModal from "../components/SettingsModal";
 
 const HomePage = () => {
   const { weather, forecast, error, loading } = useWeather();
   const { theme } = useTheme();
+  const [isModalOpen, setIsModalOpen] = useState(false);
   // Determine background color based on weather condition
   const backgroundColor = weather
     ? getWeatherBackgroundColor(weather.weather[0].main)
@@ -30,7 +33,13 @@ const HomePage = () => {
         }
       >
         {/* Header with Theme Toggle */}
-        <Header />
+        <Header setIsModalOpen={setIsModalOpen} />
+
+        {/* Settings */}
+        <SettingsModal
+          isOpen={isModalOpen}
+          onClose={() => setIsModalOpen(false)}
+        />
 
         {/* Search Bar */}
         <SearchBar />
