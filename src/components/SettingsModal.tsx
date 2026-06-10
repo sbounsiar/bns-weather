@@ -11,7 +11,8 @@ interface SettingsModalProps {
 
 const SettingsModal = ({ isOpen, onClose }: SettingsModalProps) => {
   const { theme, toggleTheme } = useTheme();
-  const { unit, setUnit, city, fetchWeather } = useWeather();
+  const { unit, setUnit, city, fetchWeather, fetchWeatherByCoords, loading } =
+    useWeather();
 
   // Handle temperature unit change and refetch weather data
   const handleUnitChange = async (newUnit: "metric" | "imperial") => {
@@ -19,6 +20,28 @@ const SettingsModal = ({ isOpen, onClose }: SettingsModalProps) => {
     if (city) {
       await fetchWeather(city, newUnit);
     }
+  };
+
+  // Handle location change and refetch weather data
+  const handleLocateMe = () => {
+    if (!navigator.geolocation) {
+      alert("Geolocation is not supported");
+      return;
+    }
+    // Get user's current position and fetch weather data based on coordinates
+    navigator.geolocation.getCurrentPosition(
+      async (position) => {
+        const { latitude, longitude } = position.coords;
+        // Fetch weather data based on user's current coordinates
+        await fetchWeatherByCoords(latitude, longitude);
+        // Close the modal after fetching weather data
+        onClose();
+      },
+      (error) => {
+        console.error(error);
+        alert("Unable to retrieve location");
+      },
+    );
   };
 
   // Don't render the modal if it's not open
@@ -30,7 +53,7 @@ const SettingsModal = ({ isOpen, onClose }: SettingsModalProps) => {
       onClick={onClose}
     >
       <div
-        className="glass relative p-6 rounded-xl flex flex-col gap-4 w-80"
+        className="glass relative p-6 rounded-xl flex flex-col gap-4 w-[85vw] sm:w-80"
         onClick={(e) => e.stopPropagation()}
       >
         <h2 className="font-bold! mb-2!">Settings</h2>
@@ -73,8 +96,12 @@ const SettingsModal = ({ isOpen, onClose }: SettingsModalProps) => {
 
         <h4>Location</h4>
         <div className="flex gap-2 mb-2!">
-          <button className="btn btn-glass transition-all">
-            Use My Location
+          <button
+            onClick={handleLocateMe}
+            className="btn btn-glass transition-all"
+            disabled={loading}
+          >
+            {loading ? "Locating..." : "Locate Me"}
           </button>
         </div>
 

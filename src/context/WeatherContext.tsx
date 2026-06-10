@@ -23,6 +23,7 @@ interface WeatherContextType {
   loading: boolean;
   setLoading: React.Dispatch<React.SetStateAction<boolean>>;
   fetchWeather: (city: string, selectedUnit?: TemperatureUnit) => Promise<void>;
+  fetchWeatherByCoords: (lat: number, lon: number) => Promise<void>;
 }
 
 // Create the context with default values
@@ -85,6 +86,43 @@ export const WeatherProvider = ({
     setForecast(dailyForecast);
   };
 
+  // Fetch weather by geographic coordinates
+  const fetchWeatherByCoords = async (lat: number, lon: number) => {
+    setError("");
+    setLoading(true);
+    try {
+      const response = await fetch(
+        `${apiUrl}?lat=${lat}&lon=${lon}&units=${unit}&appid=${apiKey}`,
+      );
+      if (!response.ok) {
+        throw new Error("Location weather unavailable");
+      }
+      const data: WeatherData = await response.json();
+      setWeather(data);
+      setCity(data.name);
+      await fetchForecastByCoords(lat, lon);
+    } catch (err) {
+      if (err instanceof Error) {
+        setError(err.message);
+      }
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  // Fetch forecast by geographic coordinates
+  const fetchForecastByCoords = async (lat: number, lon: number) => {
+    const response = await fetch(
+      `${forecastApiUrl}?lat=${lat}&lon=${lon}&units=${unit}&appid=${apiKey}`,
+    );
+    if (!response.ok) {
+      throw new Error("Forecast not available");
+    }
+    const data: ForecastData = await response.json();
+    const dailyForecast = data.list.filter((_, index) => index % 8 === 0);
+    setForecast(dailyForecast);
+  };
+
   // Pass the state and setters into provider
   return (
     <WeatherContext.Provider
@@ -102,6 +140,7 @@ export const WeatherProvider = ({
         loading,
         setLoading,
         fetchWeather,
+        fetchWeatherByCoords,
       }}
     >
       {children}
