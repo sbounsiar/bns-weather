@@ -1,7 +1,6 @@
 // Composes all components for the home page
 import SearchBar from "../components/SearchBar";
 import useWeather from "../hooks/useWeather";
-import LoadingSpinner from "../components/LoadingSpinner";
 import ErrorMessage from "../components/ErrorMessage";
 import Header from "../components/Header";
 import { useTheme } from "../hooks/useTheme";
@@ -11,6 +10,7 @@ import WeatherDetail from "../components/WeatherDetail";
 import ForecastList from "../components/ForecastList";
 import { useState } from "react";
 import SettingsModal from "../components/SettingsModal";
+import LoadingSkeleton from "../components/LoadingSkeleton";
 
 const HomePage = () => {
   const { weather, forecast, error, loading } = useWeather();
@@ -44,17 +44,20 @@ const HomePage = () => {
         {/* Search Bar */}
         <SearchBar />
 
-        {/* Loading Spinner */}
-        {loading && <LoadingSpinner />}
-
-        {/* Error Message */}
-        {error && <ErrorMessage />}
-
-        {weather && <WeatherCard />}
-
-        {weather && <WeatherDetail />}
-
-        {forecast.length > 0 && <ForecastList />}
+        {loading ? (
+          // Show loading skeleton when loading
+          <LoadingSkeleton />
+        ) : error ? (
+          // Show error message if there's an error
+          <ErrorMessage />
+        ) : weather ? (
+          <>
+            {/* Show weather cards and details if weather data is available */}
+            {weather && <WeatherCard />}
+            {weather && <WeatherDetail />}
+            {forecast.length > 0 && <ForecastList />}
+          </>
+        ) : null}
       </div>
     </>
   );
