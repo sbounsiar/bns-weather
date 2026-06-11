@@ -53,9 +53,11 @@ const HomePage = () => {
         ) : weather ? (
           <>
             {/* Show weather cards and details if weather data is available */}
-            {weather && <WeatherCard />}
-            {weather && <WeatherDetail />}
-            {forecast.length > 0 && <ForecastList />}
+            <div className="animate-in! fade-in! duration-300!">
+              {weather && <WeatherCard />}
+              {weather && <WeatherDetail />}
+              {forecast.length > 0 && <ForecastList />}
+            </div>
           </>
         ) : null}
       </div>

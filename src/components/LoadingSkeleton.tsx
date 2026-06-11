@@ -7,19 +7,14 @@ const LoadingSkeleton = () => {
       <div className="glass center-col p-6! rounded-xl animate-pulse">
         {/* City */}
         <div className="h-6 w-40 bg-white/20 rounded mb-3!" />
-
         {/* Date */}
         <div className="h-4 w-32 bg-white/20 rounded mb-6!" />
-
         {/* Icon */}
         <div className="h-28 w-28 bg-white/20 rounded-full mb-6!" />
-
         {/* Temperature */}
         <div className="h-10 w-24 bg-white/20 rounded mb-3!" />
-
         {/* Condition */}
         <div className="h-5 w-36 bg-white/20 rounded mb-6" />
-
         {/* Feels like */}
         <div className="flex! items-center! gap-2!">
           <div className="h-5 w-5 bg-white/20 rounded" />
@@ -50,10 +45,8 @@ const LoadingSkeleton = () => {
           <div key={i} className="stat-box-grid">
             {/* Day */}
             <div className="h-3 w-12 bg-white/20 rounded" />
-
             {/* Icon */}
             <div className="h-10 w-10 bg-white/20 rounded-full my-3! mx-auto!" />
-
             {/* Temp */}
             <div className="h-3 w-10 bg-white/20 rounded" />
           </div>

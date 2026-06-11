@@ -4,10 +4,18 @@ import useWeather from "../hooks/useWeather";
 import type { CitySuggestion } from "../types/geocoding";
 
 const SearchBar = () => {
-  const { fetchWeather, city, setCity, weather, loading } = useWeather();
+  const {
+    fetchWeather,
+    fetchWeatherByCoords,
+    city,
+    setCity,
+    weather,
+    loading,
+  } = useWeather();
   const [query, setQuery] = useState("");
   const [suggestions, setSuggestions] = useState<CitySuggestion[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(-1);
 
   // Geocoding API details
   const geoApiUrl = import.meta.env.VITE_GEO_API_URL;
@@ -32,6 +40,7 @@ const SearchBar = () => {
         const data = await response.json();
         // Update suggestions and show dropdown
         setSuggestions(data);
+        setActiveIndex(-1);
         setShowSuggestions(true);
       } catch (error) {
         console.error(error);
@@ -40,16 +49,64 @@ const SearchBar = () => {
     [geoApiUrl, apiKey],
   );
 
+  // 1. Centralize the selection logic
+  const selectCity = (city: CitySuggestion) => {
+    setQuery(city.name); // Update the input field
+    setCity(city.name); // Update the global state
+    fetchWeatherByCoords(city.lat, city.lon); // Perform the API call
+    // Clear the UI
+    setSuggestions([]);
+    setActiveIndex(-1);
+    setShowSuggestions(false);
+  };
+
   const handleSearch = (e: FormEvent) => {
     e.preventDefault();
-    // Prevent empty searches
-    if (!query.trim()) return;
-    // Fetch weather for the selected city and save it to localStorage
+    // If there are suggestions, select the first one. This allows users to press Enter to select the top suggestion.
+    if (suggestions.length > 0) {
+      // If an active suggestion is highlighted, select that one. Otherwise, select the first suggestion.
+      const selected =
+        activeIndex >= 0 ? suggestions[activeIndex] : suggestions[0];
+      selectCity(selected);
+      return;
+    }
+    // If no suggestions, perform a search with the raw query. This allows users to type a full city name and press Enter without selecting from suggestions.
     fetchWeather(query.trim());
-    setCity(query.trim());
-    // Clear suggestions after search
-    setSuggestions([]);
-    setShowSuggestions(false);
+  };
+
+  // Handle keyboard navigation in suggestions dropdown
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (!suggestions.length) return;
+    // Handle keyboard navigation in suggestions dropdown
+    switch (e.key) {
+      case "ArrowDown":
+        e.preventDefault();
+        // Move down the list, wrapping to the top if at the end
+        setActiveIndex((prev) =>
+          prev < suggestions.length - 1 ? prev + 1 : 0,
+        );
+        break;
+      // Move up the list, wrapping to the bottom if at the top
+      case "ArrowUp":
+        e.preventDefault();
+        // Move up the list, wrapping to the bottom if at the top
+        setActiveIndex((prev) =>
+          prev > 0 ? prev - 1 : suggestions.length - 1,
+        );
+        break;
+      // Select the active suggestion on Enter
+      case "Enter": {
+        if (activeIndex >= 0) {
+          e.preventDefault();
+          selectCity(suggestions[activeIndex]);
+        }
+        break;
+      }
+      // Close suggestions on Escape
+      case "Escape":
+        setShowSuggestions(false);
+        break;
+    }
   };
 
   // Fetch weather for the default city once on component mount
@@ -96,24 +153,20 @@ const SearchBar = () => {
               if (!value.trim()) {
                 setSuggestions([]);
                 setShowSuggestions(false);
+                setActiveIndex(-1);
               }
             }}
+            onKeyDown={handleKeyDown}
             disabled={loading}
           />
           {showSuggestions && suggestions.length > 0 && (
             <div className="absolute top-full left-0 right-0 mt-2 glass z-50">
-              {suggestions.map((city) => (
+              {suggestions.map((city, index) => (
                 <button
                   key={`${city.name}-${city.lat}-${city.lon}`}
                   type="button"
-                  className="w-full text-left p-3 hover:bg-white/20 transition"
-                  onClick={() => {
-                    setQuery(city.name);
-                    setCity(city.name);
-                    fetchWeather(city.name);
-                    setSuggestions([]);
-                    setShowSuggestions(false);
-                  }}
+                  className={`w-full text-left p-3 transition ${index === activeIndex ? "bg-white/20" : "hover:bg-white/20"}`}
+                  onClick={() => selectCity(city)}
                 >
                   {city.name}
                   {city.state && `, ${city.state}`}, {city.country}
