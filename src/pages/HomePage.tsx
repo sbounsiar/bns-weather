@@ -20,17 +20,16 @@ const HomePage = () => {
   const backgroundColor = weather
     ? getWeatherBackgroundColor(weather.weather[0].main)
     : "var(--weather-bg-default)";
+  console.log("Background:", backgroundColor);
 
   return (
     <>
       <div
         data-theme={theme}
         className="elements-page min-h-screen p-8"
-        style={
-          {
-            "--color-bg-base": backgroundColor,
-          } as React.CSSProperties
-        }
+        style={{
+          backgroundColor,
+        }}
       >
         {/* Header with Theme Toggle */}
         <Header setIsModalOpen={setIsModalOpen} />
@@ -53,11 +52,9 @@ const HomePage = () => {
         ) : weather ? (
           <>
             {/* Show weather cards and details if weather data is available */}
-            <div className="animate-in! fade-in! duration-300!">
-              {weather && <WeatherCard />}
-              {weather && <WeatherDetail />}
-              {forecast.length > 0 && <ForecastList />}
-            </div>
+            {weather && <WeatherCard />}
+            {weather && <WeatherDetail />}
+            {forecast.length > 0 && <ForecastList />}
           </>
         ) : null}
       </div>

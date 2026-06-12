@@ -1,5 +1,11 @@
 // City search input
-import { useCallback, useEffect, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useState,
+  useRef,
+  type FormEvent,
+} from "react";
 import useWeather from "../hooks/useWeather";
 import type { CitySuggestion } from "../types/geocoding";
 
@@ -16,6 +22,9 @@ const SearchBar = () => {
   const [suggestions, setSuggestions] = useState<CitySuggestion[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
+  const searchRef = useRef<HTMLDivElement>(null);
+  const debounceRef = useRef<number | null>(null);
+  const abortController = useRef<AbortController | null>(null);
 
   // Geocoding API details
   const geoApiUrl = import.meta.env.VITE_GEO_API_URL;
@@ -24,6 +33,11 @@ const SearchBar = () => {
   // Fetch city suggestions from geocoding API
   const fetchSuggestions = useCallback(
     async (value: string) => {
+      // Cancel previous request
+      abortController.current?.abort();
+      const controller = new AbortController();
+      abortController.current = controller;
+      // Don't fetch suggestions for very short queries to reduce API calls
       if (value.trim().length < 2) {
         setSuggestions([]);
         return;
@@ -32,24 +46,33 @@ const SearchBar = () => {
       try {
         const response = await fetch(
           `${geoApiUrl}?q=${encodeURIComponent(value)}&limit=5&appid=${apiKey}`,
+          {
+            signal: controller.signal,
+          },
         );
-        // Check if response is OK
+        // Handle non-OK responses
         if (!response.ok) {
           throw new Error("Failed to fetch suggestions");
         }
+        // Parse the response as JSON
         const data = await response.json();
-        // Update suggestions and show dropdown
-        setSuggestions(data);
-        setActiveIndex(-1);
-        setShowSuggestions(true);
+        // Only update state if this request wasn't cancelled
+        if (!controller.signal.aborted) {
+          setSuggestions(data);
+          setActiveIndex(-1);
+          setShowSuggestions(true);
+        }
       } catch (error) {
-        console.error(error);
+        // Ignore aborted requests
+        if (error instanceof Error && error.name !== "AbortError") {
+          console.error(error);
+        }
       }
     },
     [geoApiUrl, apiKey],
   );
 
-  // 1. Centralize the selection logic
+  // Centralize the selection logic
   const selectCity = (city: CitySuggestion) => {
     setQuery(city.name); // Update the input field
     setCity(city.name); // Update the global state
@@ -62,6 +85,7 @@ const SearchBar = () => {
 
   const handleSearch = (e: FormEvent) => {
     e.preventDefault();
+    abortController.current?.abort();
     // If there are suggestions, select the first one. This allows users to press Enter to select the top suggestion.
     if (suggestions.length > 0) {
       // If an active suggestion is highlighted, select that one. Otherwise, select the first suggestion.
@@ -72,6 +96,10 @@ const SearchBar = () => {
     }
     // If no suggestions, perform a search with the raw query. This allows users to type a full city name and press Enter without selecting from suggestions.
     fetchWeather(query.trim());
+    // Close dropdown
+    setSuggestions([]);
+    setShowSuggestions(false);
+    setActiveIndex(-1);
   };
 
   // Handle keyboard navigation in suggestions dropdown
@@ -105,6 +133,7 @@ const SearchBar = () => {
       // Close suggestions on Escape
       case "Escape":
         setShowSuggestions(false);
+        setActiveIndex(-1);
         break;
     }
   };
@@ -128,18 +157,38 @@ const SearchBar = () => {
   // Debounce city suggestions to avoid excessive API calls
   useEffect(() => {
     if (!query.trim()) return;
-    // Set a timer to fetch suggestions after user stops typing for 300ms
-    const timer = setTimeout(() => {
+    // Set a timer to fetch suggestions after the user stops typing for 300ms
+    debounceRef.current = window.setTimeout(() => {
       fetchSuggestions(query);
     }, 300);
-    // Clear the timer if the query changes before 300ms
-    return () => clearTimeout(timer);
+    // Clear the timer if the query changes before the timer completes
+    return () => {
+      if (debounceRef.current) {
+        clearTimeout(debounceRef.current);
+      }
+    };
   }, [query, fetchSuggestions]);
+
+  // Close suggestions dropdown when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (e: MouseEvent) => {
+      if (searchRef.current && !searchRef.current.contains(e.target as Node)) {
+        setShowSuggestions(false);
+        setActiveIndex(-1);
+      }
+    };
+    // Add event listener to detect clicks outside the search component
+    document.addEventListener("mousedown", handleClickOutside);
+    // Clean up the event listener on component unmount
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, []);
 
   return (
     <form onSubmit={handleSearch}>
       <div className="flex items-center! gap-3!">
-        <div className="relative flex-1">
+        <div className="relative flex-1" ref={searchRef}>
           <input
             type="text"
             value={query}
