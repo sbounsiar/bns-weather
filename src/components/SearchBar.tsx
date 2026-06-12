@@ -52,7 +52,8 @@ const SearchBar = () => {
         );
         // Handle non-OK responses
         if (!response.ok) {
-          throw new Error("Failed to fetch suggestions");
+          const message = await response.text();
+          throw new Error(`Suggestions error: ${response.status} ${message}`);
         }
         // Parse the response as JSON
         const data = await response.json();
