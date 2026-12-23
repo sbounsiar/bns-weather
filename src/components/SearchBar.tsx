@@ -27,7 +27,7 @@ const SearchBar = () => {
   const abortController = useRef<AbortController | null>(null);
 
   // Geocoding API details
-  const geoApiUrl = import.meta.env.VITE_GEO_API_URL;
+  const geoApiUrl = "https://api.openweathermap.org/geo/1.0/direct";
   const apiKey = import.meta.env.VITE_WEATHER_API_KEY;
 
   // Fetch city suggestions from geocoding API

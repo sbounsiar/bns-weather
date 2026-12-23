@@ -44,8 +44,8 @@ export const WeatherProvider = ({
 
   // Fetch weather data from API
   const apiKey = import.meta.env.VITE_WEATHER_API_KEY;
-  const apiUrl = import.meta.env.VITE_WEATHER_API_URL;
-  const forecastApiUrl = import.meta.env.VITE_FORECAST_API_URL;
+  const apiUrl = "https://api.openweathermap.org/data/2.5/weather";
+  const forecastApiUrl = "https://api.openweathermap.org/data/2.5/forecast";
 
   // Fetch current weather data
   const fetchWeather = async (city: string, selectedUnit?: TemperatureUnit) => {

@@ -81,9 +81,6 @@ Follow these steps to run the project locally.
 
    ```env
    VITE_WEATHER_API_KEY=your_api_key_here
-   VITE_WEATHER_API_URL=https://api.openweathermap.org/data/2.5/weather
-   VITE_FORECAST_API_URL=https://api.openweathermap.org/data/2.5/forecast
-   VITE_GEO_API_URL=https://api.openweathermap.org/geo/1.0/direct
    ```
 
    **Important:** Never commit your real `.env` file. `VITE_` variables are bundled into the client, so the key is visible in the deployed app.
