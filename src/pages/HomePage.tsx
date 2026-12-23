@@ -57,6 +57,11 @@ const HomePage = () => {
             {forecast.length > 0 && <ForecastList />}
           </>
         ) : null}
+
+        {/* Footer */}
+        <footer className="mt-12 border-t border-white/20 py-5 text-center text-sm text-(--text-muted)">
+          <p>© {new Date().getFullYear()} sbounsiar. All rights reserved.</p>
+        </footer>
       </div>
     </>
   );
