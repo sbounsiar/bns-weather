@@ -1,73 +1,114 @@
-# React + TypeScript + Vite
+# 🌤️ BNS Weather
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A responsive weather application built with React, TypeScript, and Tailwind CSS. Search for cities, check current weather conditions, and explore forecasts with a clean and intuitive interface.
 
-Currently, two official plugins are available:
+**[Live Demo](https://bns-weather.netlify.app/)**
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Features
 
-## React Compiler
+- **Current Weather:** View temperature, weather conditions, and detailed weather information.
+- **City Search:** Search for cities with autocomplete suggestions.
+- **Keyboard Navigation:** Navigate search suggestions using your keyboard.
+- **Geolocation:** Get weather information for your current location.
+- **Weather Forecast:** View the upcoming 5-day forecast.
+- **Temperature Units:** Switch between Celsius and Fahrenheit.
+- **Theme Switching:** Choose between light and dark themes.
+- **Settings Page:** Manage temperature units and theme preferences.
+- **Dynamic Backgrounds:** Background colors adapt to current weather conditions.
+- **Responsive Design:** Optimized for desktop and mobile devices.
+- **Persistent Preferences:** Remember your selected city, temperature unit, and theme across sessions.
+- **Loading & Error States:** Clear feedback while fetching weather data or when something goes wrong.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Tech Stack
 
-## Expanding the ESLint configuration
+- **React** – UI development
+- **TypeScript** – Static typing
+- **Vite** – Development server and build tool
+- **Tailwind CSS** – Styling
+- **React Router** – Client-side routing
+- **Lucide React** – Icons
+- **OpenWeather API** – Current weather, forecast, and city geocoding
+- **Browser Geolocation API** – Detecting the user's current location
+- **localStorage** – Persisting user preferences
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 📸 Screenshots
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+| Homepage                                                 | Dark Mode                                                  |
+| -------------------------------------------------------- | ---------------------------------------------------------- |
+| ![BNS Weather Homepage](./docs/screenshots/homepage.png) | ![BNS Weather Dark mode](./docs/screenshots/dark-mode.png) |
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+| Settings                                                 | Mobile View                                                    |
+| -------------------------------------------------------- | -------------------------------------------------------------- |
+| ![BNS Weather Settings](./docs/screenshots/settings.png) | ![BNS Weather Mobile view](./docs/screenshots/mobile-view.png) |
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## 🚀 Getting Started
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Follow these steps to run the project locally.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+### Prerequisites
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+- Node.js
+- npm
+- An [OpenWeather API key](https://openweathermap.org/api)
+
+### Installation
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/sbounsiar/bns-weather
+   ```
+
+2. Navigate to the project directory:
+
+   ```bash
+   cd bns-weather
+   ```
+
+3. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+4. Create your environment file by copying the example:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   Then open `.env` and replace `your_api_key_here` with your own OpenWeather API key:
+
+   ```env
+   VITE_WEATHER_API_KEY=your_api_key_here
+   VITE_WEATHER_API_URL=https://api.openweathermap.org/data/2.5/weather
+   VITE_FORECAST_API_URL=https://api.openweathermap.org/data/2.5/forecast
+   VITE_GEO_API_URL=https://api.openweathermap.org/geo/1.0/direct
+   ```
+
+   **Important:** Never commit your real `.env` file. `VITE_` variables are bundled into the client, so the key is visible in the deployed app.
+
+5. Start the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+   Open the local URL displayed in your terminal.
+
+### Available Scripts
+
+| Command           | Description                          |
+| ----------------- | ------------------------------------ |
+| `npm run dev`     | Start the development server         |
+| `npm run build`   | Build the application for production |
+| `npm run lint`    | Run ESLint checks                    |
+| `npm run preview` | Preview the production build locally |
+
+## 🌐 Deployment
+
+Deployed on [Netlify](https://www.netlify.com/).
+
+## 📄 License
+
+This project is open source and available under the [MIT License](LICENSE).
